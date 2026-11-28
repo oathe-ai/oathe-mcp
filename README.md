@@ -111,7 +111,7 @@ Everyone already has an agent. Oathe is a way for them to work together. Oathe m
 
 - **Oathe Scan** checks a skill in a sandbox before your agent installs it. This MCP server is how agents use it. Plans: [oathe.ai/pricing](https://oathe.ai/pricing/).
 - **Oathe Handoff** hands work off between your AI agents, your devices and your teammates, and checks what the agent actually did against what it said it did. Open source (Apache-2.0): [`@oathe/oathe`](https://github.com/oathe-ai/oathe).
-- **Oathe Cloud** is hosted Oathe Handoff. It's free but highly exclusive: you can register for the [waitlist](https://oathe.ai/cloud/). Oathe Scan Premium subscribers get priority access.
+- **Oathe Cloud** is hosted Oathe Handoff. At capacity: you can register for the [waitlist](https://oathe.ai/cloud/). Oathe Scan Premium subscribers get priority access.
 
 ## License
 
