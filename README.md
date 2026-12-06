@@ -65,7 +65,7 @@ Check the status of a submitted audit.
 { "audit_id": "uuid-from-submit" }
 ```
 
-An audit takes about two minutes. Wait 90 seconds, then poll every 10 seconds. Terminal statuses: `complete`, `failed`.
+An audit takes about two minutes. Wait 90 seconds, then poll every 30 seconds. Terminal statuses: `complete`, `failed`.
 
 ### get_audit_report
 
@@ -89,13 +89,13 @@ Returns score, verdict, recommendation, and finding counts.
 
 ### search_audits
 
-Search completed audits by verdict or minimum trust score.
+Search completed audits by skill name, verdict or minimum trust score, newest first.
 
 ```json
-{ "verdict": "SAFE", "min_score": 80, "sort": "trust_score", "order": "DESC" }
+{ "query": "google-tasks", "verdict": "SAFE", "min_score": 80 }
 ```
 
-Returns up to 100 results.
+Returns 10 results by default (`limit`, up to 100), with a `cursor` for the next page.
 
 ## Configuration
 

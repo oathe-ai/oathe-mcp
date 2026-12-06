@@ -1,6 +1,6 @@
 {
   "name": "oathe-mcp",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "mcpName": "io.github.oathe-ai/oathe-mcp",
   "description": "Oathe Scan MCP. Check a skill in a sandbox before your agent installs it.",
   "author": "Oathe Inc. (https://oathe.ai)",

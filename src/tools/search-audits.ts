@@ -8,11 +8,17 @@ export function registerSearchAudits(server: McpServer): void {
     'search_audits',
     {
       description:
-        'Search all completed Oathe Scan behavioral security audits. ' +
-        'Find which skills have been audited, filter by verdict or minimum trust score. ' +
-        'Returns up to 100 completed audits. ' +
+        'Search completed Oathe Scan behavioral security audits, newest first. ' +
+        'Pass query to find a skill by name, and filter by verdict or minimum trust score. ' +
+        'Returns 10 results by default (limit, up to 100) and a cursor for the next page. ' +
         'Use this to check if a skill has already been audited before submitting a new audit.',
       inputSchema: {
+        query: z
+          .string()
+          .min(1)
+          .max(200)
+          .optional()
+          .describe('Part of the skill name to match, e.g. "google-tasks" or "owner/repo"'),
         verdict: z
           .enum(['SAFE', 'CAUTION', 'DANGEROUS', 'MALICIOUS'])
           .optional()
@@ -24,31 +30,32 @@ export function registerSearchAudits(server: McpServer): void {
           .max(100)
           .optional()
           .describe('Minimum trust score (0-100)'),
-        sort: z
-          .enum(['created_at', 'trust_score', 'skill_slug'])
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(100)
           .optional()
-          .describe('Sort field (default: created_at)'),
-        order: z
-          .enum(['ASC', 'DESC'])
+          .describe('Results per page (default 10, max 100)'),
+        cursor: z
+          .string()
           .optional()
-          .describe('Sort order (default: DESC)'),
+          .describe('Cursor from a previous result, for the next page'),
       },
     },
-    async ({ verdict, min_score, sort, order }) => {
+    async ({ query, verdict, min_score, limit, cursor }) => {
       const params = new URLSearchParams();
+      if (query) params.set('q', query);
       if (verdict) params.set('verdict', verdict);
       if (min_score !== undefined) params.set('min_score', String(min_score));
-      if (sort) params.set('sort', sort);
-      if (order) params.set('order', order);
-
-      const query = params.toString();
-      const path = query ? `/api/audits/search?${query}` : '/api/audits/search';
+      params.set('page_size', String(limit ?? 10));
+      if (cursor) params.set('cursor', cursor);
 
       try {
-        const res = await apiFetch(path);
+        const res = await apiFetch(`/api/audits/search?${params.toString()}`);
         const data = (await res.json()) as SearchResponse;
         return {
-          content: [{ type: 'text' as const, text: JSON.stringify(data, null, 2) }],
+          content: [{ type: 'text' as const, text: JSON.stringify(data) }],
         };
       } catch (err) {
         if (err instanceof ApiError) {
