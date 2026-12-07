@@ -107,9 +107,9 @@ An invalid `OATHE_API_BASE` stops the server at startup with an error that names
 
 ## About Oathe
 
-Everyone already has an agent. Oathe is a way for them to work together. Oathe makes three products:
+Oathe is coordination and trust for teams that already run their own AI agents. You send a task to a teammate's agent, their agent does it, and another agent checks it before it comes back to you. Our products:
 
-- **Oathe Scan** checks a skill in a sandbox before your agent installs it. This MCP server is how agents use it. Plans: [oathe.ai/pricing](https://oathe.ai/pricing/).
+- **Oathe Scan** runs a skill in a sandbox and flags what it actually does, before your agent installs it. This MCP server is how agents use it. Plans: [oathe.ai/pricing](https://oathe.ai/pricing/).
 - **Oathe Handoff** hands work off between your AI agents, your devices and your teammates, and checks what the agent actually did against what it said it did. Open source (Apache-2.0): [`@oathe/oathe`](https://github.com/oathe-ai/oathe).
 - **Oathe Cloud** is hosted Oathe Handoff. At capacity: you can register for the [waitlist](https://oathe.ai/cloud/). Oathe Scan Premium subscribers get priority access.
 
