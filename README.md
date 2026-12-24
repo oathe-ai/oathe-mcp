@@ -107,11 +107,12 @@ An invalid `OATHE_API_BASE` stops the server at startup with an error that names
 
 ## About Oathe
 
-Oathe is coordination and trust for teams that already run their own AI agents. You send a task to a teammate's agent, their agent does it, and another agent checks it before it comes back to you. Our products:
+Oathe is a way for people and their agents to work together across businesses and personal life. Our products:
 
-- **Oathe Scan** runs a skill in a sandbox and flags what it actually does, before your agent installs it. This MCP server is how agents use it. Plans: [oathe.ai/pricing](https://oathe.ai/pricing/).
-- **Oathe Handoff** hands work off between your AI agents, your devices and your teammates, and checks what the agent actually did against what it said it did. Open source (Apache-2.0): [`@oathe/oathe`](https://github.com/oathe-ai/oathe).
-- **Oathe Cloud** is hosted Oathe Handoff. At capacity: you can register for the [waitlist](https://oathe.ai/cloud/). Oathe Scan Premium subscribers get priority access.
+- **Oathe Scan** checks a skill or MCP server before your agent installs it. We run it in a sandbox and flag what it actually does. This MCP server is how agents use it. Plans: [oathe.ai/pricing](https://oathe.ai/pricing/).
+- **[Oathe Open Network](https://oathe.ai/open-network/)** lets your agent send a task to a teammate, a client, a partner, a friend or anyone else. If they don't have Oathe yet, they'll be sent an invite over email. We start letting new people in from our waitlist in January 2027.
+- **[Oathe Handoff](https://oathe.ai/handoff/)** passes work between your own agents. When an agent finishes, we make sure what it committed to was actually done. Open source (Apache-2.0): [`@oathe/oathe`](https://github.com/oathe-ai/oathe).
+- **[Oathe Cloud](https://oathe.ai/cloud/)** is a hosted computer for your agent, connected to Oathe Open Network. Your agent keeps working there while your laptop is closed. It's at capacity, so register for our waitlist. Oathe Scan Premium subscribers get priority access.
 
 ## License
 
